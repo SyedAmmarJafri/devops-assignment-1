@@ -845,3 +845,229 @@ In the first terminal the variable shows staging. In the new terminal it is empt
 
 ![Part 5 Task 2](screenshots/p5t2.png)
 
+
+## Part 6, Task 1
+
+```
+cat scripts/sys_report.sh
+```
+```
+#!/bin/bash
+# Prints a short system report
+
+host=$(hostname)
+today=$(date +%F)
+
+echo "Hostname: $host"
+echo "Date: $today"
+echo "Current user: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+```
+
+```
+./scripts/sys_report.sh
+```
+```
+Hostname: ip-172-31-39-242
+Date: 2026-12-06
+Current user: ammar
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  3.1G  3.6G  47% /
+```
+
+Explanation:
+The script stores the output of the hostname and date commands in the variables host and today using command substitution $( ). date +%F gives the date as YYYY-MM-DD. Then it prints the hostname, the date, the current user and the disk usage of / with df -h /.
+
+
+## Part 6, Task 2
+
+```
+cat scripts/backup_linux.sh
+```
+```
+#!/bin/bash
+# Makes a backup of ~/assignment/linux
+
+SRC="$HOME/assignment/linux"
+DEST_DIR="$HOME/assignment/backups"
+
+# stop with an error if the source folder is missing
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+# create the backup folder if it is missing
+mkdir -p "$DEST_DIR"
+
+timestamp=$(date +%Y-%m-%d-%H%M)
+tar -czf "$DEST_DIR/linux-$timestamp.tar.gz" -C "$HOME/assignment" linux
+
+echo "Backup created: $DEST_DIR/linux-$timestamp.tar.gz"
+```
+
+```
+./scripts/backup_linux.sh
+```
+```
+Backup created: /home/ammar/assignment/backups/linux-2026-12-06-1618.tar.gz
+```
+
+```
+mv ~/assignment/linux ~/assignment/linux_old
+```
+```
+```
+
+```
+./scripts/backup_linux.sh; echo "exit code: $?"
+```
+```
+Error: source folder /home/ammar/assignment/linux does not exist
+exit code: 1
+```
+
+```
+mv ~/assignment/linux_old ~/assignment/linux
+```
+```
+```
+
+```
+tar -tzf $(ls -t ~/assignment/backups/*.tar.gz | head -1)
+```
+```
+linux/
+linux/report.txt
+linux/data/
+linux/data/archive/
+linux/data/reports/
+linux/run.sh
+linux/server.log
+```
+
+Explanation:
+The script first checks if the source folder exists with [ ! -d ]. If it does not exist, it prints an error and stops with exit 1. Otherwise it creates the backups folder with mkdir -p, makes a timestamp in the format YYYY-MM-DD-HHMM and uses tar -czf to make a compressed archive. In the second run I renamed the folder, so the script printed the error and echo $? showed 1. tar -tzf lists the files inside the archive without extracting them.
+
+
+## Part 6, Task 3
+
+```
+cat scripts/site_check.sh
+```
+```
+#!/bin/bash
+# Checks if the local web server answers with HTTP 200
+
+code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$code" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $code"
+    exit 1
+fi
+```
+
+```
+sudo systemctl start apache2
+```
+```
+```
+
+```
+./scripts/site_check.sh; echo "exit code: $?"
+```
+```
+OK
+exit code: 0
+```
+
+```
+sudo systemctl stop apache2
+```
+```
+```
+
+```
+./scripts/site_check.sh; echo "exit code: $?"
+```
+```
+FAIL 000
+exit code: 1
+```
+
+```
+sudo systemctl start apache2
+```
+```
+```
+
+Explanation:
+curl -s hides the progress, -o /dev/null throws away the page, and -w "%{http_code}" prints only the HTTP status code, which is saved in the variable code. If code is 200 the script prints OK. Otherwise it prints FAIL with the code and exits with 1. When Apache was stopped, curl could not connect, so the code was 000 and the script failed with exit code 1.
+
+
+## Part 6, Task 4
+
+```
+crontab -l
+```
+```
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+*/2 * * * * /home/ammar/devops-assignment-1/scripts/site_check.sh >> /home/ammar/assignment/cron.log 2>&1
+
+```
+
+```
+tail ~/assignment/cron.log
+```
+```
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+```
+
+Explanation:
+The cron line has five time fields: minute, hour, day of month, month and day of week. */2 in the minute field means every 2 minutes. I used absolute paths because cron does not run in my home folder. >> appends the output to cron.log and 2>&1 sends the errors to the same file.
+
+Crontab time fields (not installed):
+(a) Every day at 14:30:
+```
+30 14 * * *
+```
+(b) Every Monday to Friday at 06:00:
+```
+0 6 * * 1-5
+```
+
