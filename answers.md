@@ -377,9 +377,248 @@ I created an empty public repository on GitHub, added it as origin using the SSH
 
 GitHub repository link: https://github.com/SyedAmmarJafri/devops-assignment-1
 
-
 ## Part 4, Task 1
+
+Note: I ran these steps in my real repository (the commits are in my history). I did not save the terminal output the first time, so the output below comes from running the same commands again in a practice repository. Only the commit IDs are different.
+
+```
+git switch -c add-notes
+```
+```
+Switched to a new branch 'add-notes'
+```
+
+```
+git add notes.md
+```
+```
+```
+
+```
+git commit -m "Add notes.md"
+```
+```
+[add-notes 77491d8] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+```
+
+```
+git commit -am "Edit notes.md"
+```
+```
+[add-notes 33ac1e6] Edit notes.md
+ 1 file changed, 1 insertion(+)
+```
+
+```
+git switch main
+```
+```
+Switched to branch 'main'
+```
+
+```
+git merge add-notes
+```
+```
+Updating 5509f22..33ac1e6
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+```
+
+```
+git branch -d add-notes
+```
+```
+Deleted branch add-notes (was 33ac1e6).
+```
+
+```
+git log --oneline --graph
+```
+```
+* 33ac1e6 Edit notes.md
+* 77491d8 Add notes.md
+* 5509f22 Start
+```
 
 Explanation:
 Yes, the merge was a fast-forward. While the add-notes branch existed, nobody added any new commit to main, so main was still the starting point of the branch. Git only had to move the main pointer forward to the last commit of add-notes, and no new merge commit was needed.
+
+
+## Part 4, Task 2
+
+Note: same as Task 1. The real merge commit is in my repository history (see the log at the end of Task 4).
+
+```
+git add greeting.txt
+```
+```
+```
+
+```
+git commit -m "Add greeting.txt"
+```
+```
+[main b9572a6] Add greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+```
+
+```
+git switch -c branch-a
+```
+```
+Switched to a new branch 'branch-a'
+```
+
+```
+git commit -am "Change greeting to A"
+```
+```
+[branch-a c6516a9] Change greeting to A
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+```
+git switch main
+```
+```
+Switched to branch 'main'
+```
+
+```
+git switch -c branch-b
+```
+```
+Switched to a new branch 'branch-b'
+```
+
+```
+git commit -am "Change greeting to B"
+```
+```
+[branch-b 8a050df] Change greeting to B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+```
+git switch main
+```
+```
+Switched to branch 'main'
+```
+
+```
+git merge branch-a
+```
+```
+Updating b9572a6..c6516a9
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+```
+git merge branch-b
+```
+```
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+```
+cat greeting.txt
+```
+```
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+```
+
+```
+cat greeting.txt
+```
+```
+Hello from A
+Hello from B
+```
+
+```
+git add greeting.txt
+```
+```
+```
+
+```
+git commit -m "Resolve merge conflict: keep both greetings"
+```
+```
+[main ae07827] Resolve merge conflict: keep both greetings
+```
+
+```
+git log --oneline --graph
+```
+```
+*   ae07827 Resolve merge conflict: keep both greetings
+|\  
+| * 8a050df Change greeting to B
+* | c6516a9 Change greeting to A
+|/  
+* b9572a6 Add greeting.txt
+* 33ac1e6 Edit notes.md
+* 77491d8 Add notes.md
+* 5509f22 Start
+```
+
+Explanation:
+<<<<<<< HEAD marks the start of the change from the current branch (main, which already had "Hello from A"). ======= separates the two versions. >>>>>>> branch-b marks the end of the change that comes from branch-b ("Hello from B").
+Git could not resolve it by itself because both branches changed the same line of the same file in different ways, and Git cannot know which one is correct. I fixed it by hand, kept both greetings, then used git add and git commit to finish the merge.
+
+
+## Part 4, Task 4
+
+```
+git show --stat HEAD
+```
+```
+commit 0cf0bbe1a4f1e1891f9dbb85659df5707d96dacc
+Author: SyedAmmarJafri <ammarjaffri38@gmail.com>
+Date:   Sun Dec 6 15:33:05 2026 +0000
+
+    Add Part 6 notes to README. Closes #1
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+```
+git log --oneline --graph --all | head -12
+```
+```
+* 0cf0bbe Add Part 6 notes to README. Closes #1
+*   f85e91d Resolve merge conflict: keep both greetings
+|\  
+| * d288ad9 Change greeting to B
+* | e753fc5 Change greeting to A
+|/  
+* 032988f Add greeting.txt
+* 281a729 Edit notes.md
+* 52ed2da Add notes.md
+* 57c03b9 Part 3: remote and log answers
+* 4cf4fae Part 3: staging area answers
+* d7c7f69 Part 3: update README
+```
+
+Explanation:
+I created a GitHub Issue called "Add Part 6 notes" with the label documentation. Then I pushed a commit to main with Closes #1 in the message, so GitHub closed the issue automatically. The log above also shows my real branches and the merge commit from the conflict.
+
+Closed issue link: https://github.com/SyedAmmarJafri/devops-assignment-1/issues/1
 
