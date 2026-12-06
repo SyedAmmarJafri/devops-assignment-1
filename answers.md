@@ -1254,3 +1254,77 @@ The private key (id_p5) must stay private. The public key (id_p5.pub) is safe to
 
 ![Part 5 Task 3](screenshots/p5t3.png)
 
+## Part 4, Task 3
+
+```
+git clone git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git partner-fork
+```
+```
+Cloning into 'partner-fork'...
+```
+
+```
+git remote -v
+```
+```
+origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (fetch)
+origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (push)
+```
+
+```
+git switch -c add-ammar-tip
+```
+```
+Switched to a new branch 'add-ammar-tip'
+```
+
+```
+mkdir tips
+```
+```
+mkdir: tips: File exists
+```
+
+```
+printf "...\n...\n...\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+...
+...
+...
+```
+
+```
+git add tips
+```
+```
+```
+
+```
+git commit -m "Add DevOps tips from Ammar"
+```
+```
+[add-ammar-tip 866f495] Add DevOps tips from Ammar
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/ammar.md
+```
+
+```
+git push -u origin add-ammar-tip
+```
+```
+remote: 
+remote: Create a pull request for 'add-ammar-tip' on GitHub by visiting:        
+remote:      https://github.com/SyedAmmarJafri/omer-devops-assignment-1/pull/new/add-ammar-tip        
+remote: 
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+ * [new branch]      add-ammar-tip -> add-ammar-tip
+branch 'add-ammar-tip' set up to track 'origin/add-ammar-tip'.
+```
+
