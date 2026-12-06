@@ -95,3 +95,205 @@ Problem 2: Releases are big and happen only every three months. DevOps fixes thi
 ### Q4
 (a) The four DORA metrics are deployment frequency, lead time for changes, change failure rate and time to restore service. The first two measure speed and the last two measure stability.
 (b) An automated test that fails a push in minutes is Feedback. A blameless review after an outage is Continual learning. Releasing small changes every day is Flow.
+
+## Part 2, Task 1
+
+```
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+```
+```
+```
+
+```
+ls -R ~/assignment/linux
+```
+```
+/home/ammar/assignment/linux:
+data
+
+/home/ammar/assignment/linux/data:
+archive
+reports
+
+/home/ammar/assignment/linux/data/archive:
+
+/home/ammar/assignment/linux/data/reports:
+```
+
+Explanation:
+mkdir -p creates the folders and also any missing parent folders. ls -R lists the folders and everything inside them, so it shows reports and archive inside data.
+
+
+## Part 2, Task 2
+
+```
+touch report.txt run.sh
+```
+```
+```
+
+```
+chmod 640 report.txt
+```
+```
+```
+
+```
+chmod 754 run.sh
+```
+```
+```
+
+```
+ls -l
+```
+```
+total 4
+drwxrwxr-x 4 ammar ammar 4096 Dec  6 14:58 data
+-rw-r----- 1 ammar ammar    0 Dec  6 14:59 report.txt
+-rwxr-xr-- 1 ammar ammar    0 Dec  6 14:59 run.sh
+```
+
+Explanation:
+report.txt uses 640 (rw-r-----). The owner can read and write, the group can only read, and others have no access.
+run.sh uses 754 (rwxr-xr--). The owner can read, write and execute, the group can read and execute, and others can only read.
+In the numbers, read = 4, write = 2 and execute = 1. For example 6 = 4+2 (read and write) and 7 = 4+2+1 (all three).
+
+![Part 2 Task 2](screenshots/p2t2.png)
+
+## Part 2, Task 3
+
+```
+cat server.log
+```
+```
+INFO start
+ERROR disk full
+INFO user login
+WARN slow response
+ERROR timeout
+INFO user logout
+ERROR disk full
+INFO backup done
+WARN memory high
+ERROR timeout
+INFO restart
+ERROR disk full
+```
+
+```
+grep ERROR server.log | wc -l
+```
+```
+5
+```
+
+```
+grep WARN server.log | wc -l
+```
+```
+2
+```
+
+```
+grep ERROR server.log | grep disk
+```
+```
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+
+Explanation:
+There are 5 lines with ERROR and 2 lines with WARN. The last command shows only the lines with both ERROR and disk, which is "ERROR disk full" three times. grep finds the lines, the pipe (|) sends them to the next command, and wc -l counts the lines.
+
+
+## Part 2, Task 4
+
+
+```
+ammar@ip-172-31-39-242:~/assignment/linux$ sleep 600 &
+[1] 2578
+ammar@ip-172-31-39-242:~/assignment/linux$ ps aux | grep "sleep 600"
+ammar       2578  0.0  0.7  15860  7196 pts/0    S    15:05   0:00 sleep 600
+ammar       2589  0.0  0.2   7276  2328 pts/0    S+   15:05   0:00 grep --color=auto sleep 600
+ammar@ip-172-31-39-242:~/assignment/linux$ kill 2578
+[1]+  Terminated                 sleep 600
+ammar@ip-172-31-39-242:~/assignment/linux$ sleep 600 &
+[1] 2608
+ammar@ip-172-31-39-242:~/assignment/linux$ ps aux | grep "sleep 600"
+ammar       2608  0.0  0.7  15860  7404 pts/0    S    15:06   0:00 sleep 600
+ammar       2619  0.0  0.2   7276  2376 pts/0    S+   15:06   0:00 grep --color=auto sleep 600
+ammar@ip-172-31-39-242:~/assignment/linux$ kill -9 2589
+-bash: kill: (2589) - No such process
+ammar@ip-172-31-39-242:~/assignment/linux$ kill -9 2608
+[1]+  Killed                     sleep 600
+ammar@ip-172-31-39-242:~/assignment/linux$ ps aux | grep "sleep 600"
+ammar       2648  0.0  0.2   7276  2356 pts/0    S+   15:07   0:00 grep --color=auto sleep 600
+```
+
+
+Explanation:
+A plain kill sends SIGTERM, which politely asks the process to stop so it can clean up first, so I use it first. kill -9 sends SIGKILL, which stops the process immediately with no cleanup, so I use it only when a process does not respond to a normal kill.
+
+![Part 2 Task 4](screenshots/p2t4.png)
+
+
+## Part 2, Task 5
+
+```
+whoami
+```
+```
+ammar
+```
+
+```
+groups
+```
+```
+ammar sudo users
+```
+
+```
+sudo apt update
+```
+```
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+Get:2 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:3 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:4 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [961 kB]
+Get:5 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+Get:6 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:7 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [439 kB]
+Get:8 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+Get:9 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:10 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [690 kB]
+Get:11 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+Get:12 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+Get:13 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+Get:14 http://ap-southeast-1.ec2.archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+Get:15 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:16 http://security.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+Get:17 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+Get:18 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:19 http://security.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+Get:20 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+Get:21 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+Get:22 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+Get:23 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+Get:24 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+Get:25 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+Fetched 5559 kB in 3s (2150 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+143 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
+
+Explanation:
+whoami shows my user name (ammar) and groups shows the groups I belong to. Using sudo only for single commands is safer than staying logged in as root because I have normal rights most of the time, so one wrong command cannot damage the whole system. It also keeps a log of which commands used sudo.
+
