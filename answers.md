@@ -1147,3 +1147,112 @@ Crontab time fields (not installed):
 0 6 * * 1-5
 ```
 
+Note: I could not reach a partner's machine, so I used ssh localhost, as the assignment allows. My own server acts as the "partner machine" here.
+
+
+## Part 5, Task 3
+
+Note: I could not reach a partner's machine, so I used ssh localhost, as the assignment allows. My own server acts as the "partner machine" here.
+
+```
+hostname -I
+```
+```
+172.31.39.242 
+```
+
+```
+ssh-keygen -t ed25519 -f ~/.ssh/id_p5 -N "" -C "ammar-p5"
+```
+```
+Generating public/private ed25519 key pair.
+Your identification has been saved in /home/ammar/.ssh/id_p5
+Your public key has been saved in /home/ammar/.ssh/id_p5.pub
+The key fingerprint is:
+SHA256:cwV86/c7T6JS0atgPL/9KYcc5+GKgATfprZxbIxa9Qg ammar-p5
+The key's randomart image is:
++--[ED25519 256]--+
+|         ..      |
+|          ...    |
+|     .     ..o   |
+|      o .  .o .  |
+|       ES=.. . . |
+|      . XoB o.oo |
+|       B O *.oB.o|
+|      + = o +* Bo|
+|     . .   ooo=+*|
++----[SHA256]-----+
+```
+
+```
+ls -l ~/.ssh/id_p5 ~/.ssh/id_p5.pub
+```
+```
+-rw------- 1 ammar ammar 399 Dec  6 17:50 /home/ammar/.ssh/id_p5
+-rw-r--r-- 1 ammar ammar  90 Dec  6 17:50 /home/ammar/.ssh/id_p5.pub
+```
+
+```
+ssh-copy-id -i ~/.ssh/id_p5.pub ammar@localhost
+```
+```
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ammar/.ssh/id_p5.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh -i /home/ammar/.ssh/id_p5 'ammar@localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+```
+
+```
+ssh -i ~/.ssh/id_p5 -o IdentitiesOnly=yes ammar@localhost "hostname; whoami"
+```
+```
+ip-172-31-39-242
+ammar
+```
+
+```
+echo "Hello from Ammar" > ~/assignment/hello-from-ammar.txt
+```
+```
+```
+
+```
+scp -i ~/.ssh/id_p5 -o IdentitiesOnly=yes ~/assignment/hello-from-ammar.txt ammar@localhost:~
+```
+```
+```
+
+```
+ls -l ~/hello-from-ammar.txt
+```
+```
+-rw-rw-r-- 1 ammar ammar 17 Dec  6 17:51 /home/ammar/hello-from-ammar.txt
+```
+
+```
+cat ~/.ssh/id_p5.pub
+```
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIgst5pNKuav1evV1om139DMR4vs5DibPLHg89Bwsmf ammar-p5
+```
+
+```
+cat ~/.ssh/authorized_keys
+```
+```
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCbx6w2qQ2iO2zlVgcxCqOSQtZ0sCv7zWrOCS35OCr19gv+17l7V67t7kfkxkzWqxaDxaSc9jtsssnnYsCz3pQrcBmDOlGue0BSBCf7czmef8MUWad0+vfYEZiQSk5aVrWKaEimS5U0NxKGh1pZ1L6Kj59bNqw0qN1cyj447xRbS4PgjhYeLox5BH87VfFmEfwuFHVOmxpUqpWhRdKlcywmBYkWXWKvu3BS8TOzLon+QsDQAeE5JtyeylL4DmNcSRSFkFnn79M+E1tjw0Fw3iII43VvilwROLVxkRI93hcYupPTgqGY/rMVGq6wcJu2u/BcFSV/58OEdowiF/J7O7dv DevOps
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHFD42oeahjFpLAIjnPkIl1PUVbjnV18xUDjveoqFCbU ammarjaffri38@gmail.com
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIgst5pNKuav1evV1om139DMR4vs5DibPLHg89Bwsmf ammar-p5
+```
+
+Explanation:
+I generated a new key pair, id_p5 (private) and id_p5.pub (public), with ssh-keygen. EC2 does not allow password logins, so ssh-copy-id could not ask for a password. I first added my existing key to authorized_keys, then ssh-copy-id installed id_p5.pub, and I could log in with the key and no password. I copied hello-from-ammar.txt with scp, and authorized_keys now contains my public key (the line ending in ammar-p5).
+The private key (id_p5) must stay private. The public key (id_p5.pub) is safe to share. If someone gets the private key, they can log in to every machine that trusts it as me, read or delete files, and run commands, and I would not notice because no password is needed.
+
+![Part 5 Task 3](screenshots/p5t3.png)
+
