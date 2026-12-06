@@ -377,3 +377,9 @@ I created an empty public repository on GitHub, added it as origin using the SSH
 
 GitHub repository link: https://github.com/SyedAmmarJafri/devops-assignment-1
 
+
+## Part 4, Task 1
+
+Explanation:
+Yes, the merge was a fast-forward. While the add-notes branch existed, nobody added any new commit to main, so main was still the starting point of the branch. Git only had to move the main pointer forward to the last commit of add-notes, and no new merge commit was needed.
+
