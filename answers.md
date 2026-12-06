@@ -297,3 +297,54 @@ Reading state information...
 Explanation:
 whoami shows my user name (ammar) and groups shows the groups I belong to. Using sudo only for single commands is safer than staying logged in as root because I have normal rights most of the time, so one wrong command cannot damage the whole system. It also keeps a log of which commands used sudo.
 
+
+## Part 3, Task 3
+
+```
+git status
+```
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Area: the change is in the working directory (modified, but not staged yet).
+
+```
+git add README.md
+```
+```
+```
+
+```
+git status
+```
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+```
+
+Area: the change is in the staging area (ready to be committed).
+
+```
+git commit -m "Part 3: update README"
+```
+```
+[main d7c7f69] Part 3: update README
+ 1 file changed, 1 insertion(+)
+```
+
+Area: the change is saved in the repository (the local commit history).
+
