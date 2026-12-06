@@ -1147,8 +1147,6 @@ Crontab time fields (not installed):
 0 6 * * 1-5
 ```
 
-Note: I could not reach a partner's machine, so I used ssh localhost, as the assignment allows. My own server acts as the "partner machine" here.
-
 
 ## Part 5, Task 3
 
