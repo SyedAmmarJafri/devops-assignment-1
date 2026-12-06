@@ -622,3 +622,226 @@ I created a GitHub Issue called "Add Part 6 notes" with the label documentation.
 
 Closed issue link: https://github.com/SyedAmmarJafri/devops-assignment-1/issues/1
 
+## Part 5, Task 1
+
+```
+sudo apt install -y apache2
+```
+```
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+Installing:
+  apache2
+
+Installing dependencies:
+  apache2-bin   apache2-utils  libaprutil1-dbd-sqlite3  libaprutil1t64
+  apache2-data  libapr1t64     libaprutil1-ldap         liblua5.4-0
+
+Suggested packages:
+  apache2-doc  apache2-suexec-pristine  | apache2-suexec-custom  www-browser
+
+Summary:
+  Upgrading: 0, Installing: 9, Removing: 0, Not Upgrading: 143
+  Download size: 0 B / 2108 kB
+  Space needed: 8144 kB / 3821 MB available
+
+Selecting previously unselected package libapr1t64:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 131789 files and directories currently installed.)
+Preparing to unpack .../0-libapr1t64_1.7.6-3_amd64v3.deb ...
+Unpacking libapr1t64:amd64 (1.7.6-3) ...
+Selecting previously unselected package libaprutil1t64:amd64.
+Preparing to unpack .../1-libaprutil1t64_1.6.3-3ubuntu3.1_amd64v3.deb ...
+Unpacking libaprutil1t64:amd64 (1.6.3-3ubuntu3.1) ...
+Selecting previously unselected package libaprutil1-dbd-sqlite3:amd64.
+Preparing to unpack .../2-libaprutil1-dbd-sqlite3_1.6.3-3ubuntu3.1_amd64v3.deb ...
+Unpacking libaprutil1-dbd-sqlite3:amd64 (1.6.3-3ubuntu3.1) ...
+Selecting previously unselected package libaprutil1-ldap:amd64.
+Preparing to unpack .../3-libaprutil1-ldap_1.6.3-3ubuntu3.1_amd64v3.deb ...
+Unpacking libaprutil1-ldap:amd64 (1.6.3-3ubuntu3.1) ...
+Selecting previously unselected package liblua5.4-0:amd64.
+Preparing to unpack .../4-liblua5.4-0_5.4.8-1build1_amd64v3.deb ...
+Unpacking liblua5.4-0:amd64 (5.4.8-1build1) ...
+Selecting previously unselected package apache2-bin.
+Preparing to unpack .../5-apache2-bin_2.4.66-2ubuntu2.9_amd64v3.deb ...
+Unpacking apache2-bin (2.4.66-2ubuntu2.9) ...
+Selecting previously unselected package apache2-data.
+Preparing to unpack .../6-apache2-data_2.4.66-2ubuntu2.9_all.deb ...
+Unpacking apache2-data (2.4.66-2ubuntu2.9) ...
+Selecting previously unselected package apache2-utils.
+Preparing to unpack .../7-apache2-utils_2.4.66-2ubuntu2.9_amd64v3.deb ...
+Unpacking apache2-utils (2.4.66-2ubuntu2.9) ...
+Selecting previously unselected package apache2.
+Preparing to unpack .../8-apache2_2.4.66-2ubuntu2.9_amd64v3.deb ...
+Unpacking apache2 (2.4.66-2ubuntu2.9) ...
+Setting up libapr1t64:amd64 (1.7.6-3) ...
+Setting up liblua5.4-0:amd64 (5.4.8-1build1) ...
+Setting up apache2-data (2.4.66-2ubuntu2.9) ...
+Setting up libaprutil1t64:amd64 (1.6.3-3ubuntu3.1) ...
+Setting up libaprutil1-ldap:amd64 (1.6.3-3ubuntu3.1) ...
+Setting up libaprutil1-dbd-sqlite3:amd64 (1.6.3-3ubuntu3.1) ...
+Setting up apache2-utils (2.4.66-2ubuntu2.9) ...
+Setting up apache2-bin (2.4.66-2ubuntu2.9) ...
+Setting up apache2 (2.4.66-2ubuntu2.9) ...
+Enabling module mpm_event.
+Enabling module authz_core.
+Enabling module authz_host.
+Enabling module authn_core.
+Enabling module auth_basic.
+Enabling module access_compat.
+Enabling module authn_file.
+Enabling module authz_user.
+Enabling module alias.
+Enabling module dir.
+Enabling module autoindex.
+Enabling module env.
+Enabling module mime.
+Enabling module negotiation.
+Enabling module setenvif.
+Enabling module filter.
+Enabling module deflate.
+Enabling module status.
+Enabling module reqtimeout.
+Enabling conf charset.
+Enabling conf localized-error-pages.
+Enabling conf other-vhosts-access-log.
+Enabling conf security.
+Enabling conf serve-cgi-bin.
+Enabling site 000-default.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache2.service' → '/usr/lib/systemd/system/apache2.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache-htcacheclean.service' → '/usr/lib/systemd/system/apache-htcacheclean.service'.
+Processing triggers for ufw (0.36.2-9build1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+```
+
+```
+systemctl status apache2 --no-pager
+```
+```
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-12-06 16:07:20 UTC; 4s ago
+ Invocation: d1481a73e5694624b9026b9968a5b5bb
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 9844 (apache2)
+     Status: "Processing requests..."
+      Tasks: 55 (limit: 627)
+     Memory: 5.6M (peak: 5.9M)
+        CPU: 88ms
+     CGroup: /system.slice/apache2.service
+             ├─9844 /usr/sbin/apache2 -k start -DFOREGROUND
+             ├─9858 /usr/sbin/apache2 -k start -DFOREGROUND
+             └─9859 /usr/sbin/apache2 -k start -DFOREGROUND
+```
+
+```
+sudo systemctl stop apache2
+```
+```
+```
+
+```
+systemctl status apache2 --no-pager
+```
+```
+○ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: inactive (dead) since Sun 2026-12-06 16:07:24 UTC; 21ms ago
+   Duration: 4.734s
+ Invocation: d1481a73e5694624b9026b9968a5b5bb
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 9844 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+    Process: 10202 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+   Main PID: 9844 (code=exited, status=0/SUCCESS)
+     Status: "Processing requests..."
+   Mem peak: 7.9M
+        CPU: 140ms
+```
+
+```
+sudo systemctl start apache2
+```
+```
+```
+
+```
+sudo systemctl enable apache2
+```
+```
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+```
+
+```
+systemctl is-enabled apache2
+```
+```
+enabled
+```
+
+```
+sudo journalctl -u apache2 --since today --no-pager
+```
+```
+Dec 06 16:07:20 ip-172-31-39-242 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 06 16:07:20 ip-172-31-39-242 systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 06 16:07:24 ip-172-31-39-242 systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 06 16:07:24 ip-172-31-39-242 systemd[1]: apache2.service: Deactivated successfully.
+Dec 06 16:07:24 ip-172-31-39-242 systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 06 16:07:25 ip-172-31-39-242 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 06 16:07:25 ip-172-31-39-242 systemd[1]: Started apache2.service - The Apache HTTP Server.
+```
+
+Explanation:
+systemctl start runs the service right now, but it does not keep it after a reboot. systemctl enable makes the service start automatically every time the server boots, but it does not start it right now.
+
+![Part 5 Task 1 - stopped](screenshots/p5t1a.png)
+![Part 5 Task 1 - enabled and logs](screenshots/p5t1b.png)
+
+
+## Part 5, Task 2
+
+```
+echo $APP_ENV
+```
+```
+staging
+```
+
+```
+printenv APP_ENV
+```
+```
+staging
+```
+
+Commands in a new terminal (second SSH session):
+```
+echo "APP_ENV is: [$APP_ENV]"
+printenv APP_ENV; echo "exit code: $?"
+```
+Output:
+```
+APP_ENV is: []
+exit code: 1
+```
+Explanation:
+In the first terminal the variable shows staging. In the new terminal it is empty, because export only sets the variable inside the current shell session and its child processes. A new terminal starts a new shell that does not have it. To make a variable permanent I would add the line export APP_ENV=staging to the file ~/.bashrc (or ~/.profile) so it loads in every new shell.
+
+![Part 5 Task 2](screenshots/p5t2.png)
+
