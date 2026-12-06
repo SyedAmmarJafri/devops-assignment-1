@@ -4,6 +4,15 @@ Name: SyedAmmarJafri
 
 ## Part 3, Task 1
 
+Setup commands I ran first (they print nothing):
+```
+mkdir ~/devops-assignment-1
+cd ~/devops-assignment-1
+git init -b main
+git config user.name "SyedAmmarJafri"
+git config user.email "ammarjaffri38@gmail.com"
+```
+
 ```
 git config user.name
 ```
@@ -20,6 +29,16 @@ ammarjaffri38@gmail.com
 
 
 ## Part 3, Task 2
+
+Setup commands I ran first (they print nothing):
+```
+echo "# DevOps Assignment 1" > README.md
+printf '*.log\ntmp/\n.env\n' > .gitignore
+touch server.log .env
+mkdir tmp
+touch tmp/test.txt
+mkdir screenshots scripts
+```
 
 ```
 cat .gitignore
@@ -77,13 +96,13 @@ Problem 2: Releases are big and happen only every three months. DevOps fixes thi
 
 ### Q2
 1. Plan - GitHub Issues
-2. Code - Git
-3. Build - Maven
-4. Test - JUnit
-5. Release - GitHub Releases
-6. Deploy - Ansible
-7. Operate - systemd
-8. Monitor - Prometheus
+2. Code - Git, VS Code
+3. Build - GitHub Actions
+4. Test - pytest
+5. Release - Docker images
+6. Deploy - Kubernetes
+7. Operate - Terraform, Ansible
+8. Monitor - Prometheus, Grafana
 
 ### Q3
 - Culture: hold a short blameless team meeting after each problem.
@@ -162,6 +181,11 @@ In the numbers, read = 4, write = 2 and execute = 1. For example 6 = 4+2 (read a
 ![Part 2 Task 2](screenshots/p2t2.png)
 
 ## Part 2, Task 3
+
+Setup commands I ran first (they print nothing):
+```
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+```
 
 ```
 cat server.log
@@ -300,6 +324,11 @@ whoami shows my user name (ammar) and groups shows the groups I belong to. Using
 
 ## Part 3, Task 3
 
+Setup commands I ran first (they print nothing):
+```
+echo "This repository holds my DevOps Assignment 1 work." >> README.md
+```
+
 ```
 git status
 ```
@@ -379,6 +408,12 @@ GitHub repository link: https://github.com/SyedAmmarJafri/devops-assignment-1
 
 ## Part 4, Task 1
 
+Setup commands I ran first (they print nothing):
+```
+echo "# Notes" > notes.md
+echo "These are my DevOps notes." >> notes.md
+```
+
 Note: I ran these steps in my real repository (the commits are in my history). I did not save the terminal output the first time, so the output below comes from running the same commands again in a practice repository. Only the commit IDs are different.
 
 ```
@@ -450,6 +485,14 @@ Yes, the merge was a fast-forward. While the add-notes branch existed, nobody ad
 
 
 ## Part 4, Task 2
+
+Setup commands I ran first (they print nothing):
+```
+echo "Hello from main" > greeting.txt
+echo "Hello from A" > greeting.txt   # on branch-a
+echo "Hello from B" > greeting.txt   # on branch-b
+printf 'Hello from A\nHello from B\n' > greeting.txt   # resolving the conflict
+```
 
 Note: same as Task 1. The real merge commit is in my repository history (see the log at the end of Task 4).
 
@@ -585,6 +628,11 @@ Git could not resolve it by itself because both branches changed the same line o
 
 ## Part 4, Task 4
 
+Setup commands I ran first (they print nothing):
+```
+echo "Part 6 notes: the scripts are in the scripts/ folder." >> README.md
+```
+
 ```
 git show --stat HEAD
 ```
@@ -651,7 +699,28 @@ Summary:
   Space needed: 8144 kB / 3821 MB available
 
 Selecting previously unselected package libapr1t64:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 131789 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 131789 files and directories currently installed.)
 Preparing to unpack .../0-libapr1t64_1.7.6-3_amd64v3.deb ...
 Unpacking libapr1t64:amd64 (1.7.6-3) ...
 Selecting previously unselected package libaprutil1t64:amd64.
@@ -712,8 +781,10 @@ Enabling conf other-vhosts-access-log.
 Enabling conf security.
 Enabling conf serve-cgi-bin.
 Enabling site 000-default.
-Created symlink '/etc/systemd/system/multi-user.target.wants/apache2.service' → '/usr/lib/systemd/system/apache2.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/apache-htcacheclean.service' → '/usr/lib/systemd/system/apache-htcacheclean.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache2.service' → '/usr/lib/systemd/system/apache2.service'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache-htcacheclean.service' → '/usr/lib/systemd/system/apache-htcacheclean.service'.
+
 Processing triggers for ufw (0.36.2-9build1) ...
 Processing triggers for man-db (2.13.1-1build1) ...
 Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
@@ -815,6 +886,11 @@ systemctl start runs the service right now, but it does not keep it after a rebo
 
 
 ## Part 5, Task 2
+
+Setup commands I ran first (they print nothing):
+```
+export APP_ENV=staging
+```
 
 ```
 echo $APP_ENV
