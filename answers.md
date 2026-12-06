@@ -1,6 +1,12 @@
 # DevOps Assignment 1 - Answers
 
-Name: SyedAmmarJafri
+- Name: Syed Muhammad Ammar Hussain
+- Roll number: 65539
+- Section: BS CS
+- GitHub repository: https://github.com/SyedAmmarJafri/devops-assignment-1
+- Partner: Omerullah Ansari (GitHub: omerullahansari)
+- My pull request to my partner: https://github.com/omerullahansari/devops-assignment-1/pull/2
+- My partner's pull request to me: https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3
 
 ## Part 3, Task 1
 
@@ -26,7 +32,6 @@ git config user.email
 ```
 ammarjaffri38@gmail.com
 ```
-
 
 ## Part 3, Task 2
 
@@ -87,7 +92,6 @@ git commit -m "Part 3: initial commit with README, answers and .gitignore"
 Explanation:
 I made a .gitignore file with *.log, tmp/ and .env. When I ran git status, server.log, tmp/ and .env were not shown, so Git is ignoring them. Then I used git add . to stage the other files and git commit to save them with a clear message.
 
-
 ## Part 1
 
 ### Q1
@@ -141,7 +145,6 @@ reports
 
 Explanation:
 mkdir -p creates the folders and also any missing parent folders. ls -R lists the folders and everything inside them, so it shows reports and archive inside data.
-
 
 ## Part 2, Task 2
 
@@ -231,7 +234,6 @@ ERROR disk full
 Explanation:
 There are 5 lines with ERROR and 2 lines with WARN. The last command shows only the lines with both ERROR and disk, which is "ERROR disk full" three times. grep finds the lines, the pipe (|) sends them to the next command, and wc -l counts the lines.
 
-
 ## Part 2, Task 4
 
 
@@ -261,7 +263,6 @@ Explanation:
 A plain kill sends SIGTERM, which politely asks the process to stop so it can clean up first, so I use it first. kill -9 sends SIGKILL, which stops the process immediately with no cleanup, so I use it only when a process does not respond to a normal kill.
 
 ![Part 2 Task 4](screenshots/p2t4.png)
-
 
 ## Part 2, Task 5
 
@@ -321,7 +322,6 @@ Reading state information...
 Explanation:
 whoami shows my user name (ammar) and groups shows the groups I belong to. Using sudo only for single commands is safer than staying logged in as root because I have normal rights most of the time, so one wrong command cannot damage the whole system. It also keeps a log of which commands used sudo.
 
-
 ## Part 3, Task 3
 
 Setup commands I ran first (they print nothing):
@@ -376,7 +376,6 @@ git commit -m "Part 3: update README"
 ```
 
 Area: the change is saved in the repository (the local commit history).
-
 
 ## Part 3, Task 4
 
@@ -482,7 +481,6 @@ git log --oneline --graph
 
 Explanation:
 Yes, the merge was a fast-forward. While the add-notes branch existed, nobody added any new commit to main, so main was still the starting point of the branch. Git only had to move the main pointer forward to the last commit of add-notes, and no new merge commit was needed.
-
 
 ## Part 4, Task 2
 
@@ -625,6 +623,201 @@ Explanation:
 <<<<<<< HEAD marks the start of the change from the current branch (main, which already had "Hello from A"). ======= separates the two versions. >>>>>>> branch-b marks the end of the change that comes from branch-b ("Hello from B").
 Git could not resolve it by itself because both branches changed the same line of the same file in different ways, and Git cannot know which one is correct. I fixed it by hand, kept both greetings, then used git add and git commit to finish the merge.
 
+## Part 4, Task 3
+
+```
+git clone git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git partner-fork
+```
+```
+Cloning into 'partner-fork'...
+```
+
+```
+git remote -v
+```
+```
+origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (fetch)
+origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (push)
+```
+
+```
+git switch -c add-ammar-tip
+```
+```
+Switched to a new branch 'add-ammar-tip'
+```
+
+```
+mkdir tips
+```
+```
+mkdir: tips: File exists
+```
+
+```
+printf "...\n...\n...\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+...
+...
+...
+```
+
+```
+git add tips
+```
+```
+```
+
+```
+git commit -m "Add DevOps tips from Ammar"
+```
+```
+[add-ammar-tip 866f495] Add DevOps tips from Ammar
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/ammar.md
+```
+
+```
+git push -u origin add-ammar-tip
+```
+```
+remote: 
+remote: Create a pull request for 'add-ammar-tip' on GitHub by visiting:        
+remote:      https://github.com/SyedAmmarJafri/omer-devops-assignment-1/pull/new/add-ammar-tip        
+remote: 
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+ * [new branch]      add-ammar-tip -> add-ammar-tip
+branch 'add-ammar-tip' set up to track 'origin/add-ammar-tip'.
+```
+
+```
+git status --short
+```
+```
+```
+
+```
+printf "TIP 1\nTIP 2\nTIP 3\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+TIP 1
+TIP 2
+TIP 3
+```
+
+```
+git add tips/ammar.md
+```
+```
+```
+
+```
+git commit -m "Replace placeholder text with real DevOps tips"
+```
+```
+[add-ammar-tip 62cad93] Replace placeholder text with real DevOps tips
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+```
+git push
+```
+```
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+   866f495..62cad93  add-ammar-tip -> add-ammar-tip
+```
+
+```
+printf "Commit small and often with clear messages, so any problem is easy to find and undo.\nAutomate repeated work with scripts and cron, so it runs the same way every time.\nNever commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+Commit small and often with clear messages, so any problem is easy to find and undo.
+Automate repeated work with scripts and cron, so it runs the same way every time.
+Never commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.
+```
+
+```
+git add tips/ammar.md
+```
+```
+```
+
+```
+git commit -m "Replace placeholder text with real DevOps tips"
+```
+```
+[add-ammar-tip d32760f] Replace placeholder text with real DevOps tips
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+```
+git push
+```
+```
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+   62cad93..d32760f  add-ammar-tip -> add-ammar-tip
+```
+
+```
+git pull origin main
+```
+```
+From github.com:SyedAmmarJafri/devops-assignment-1
+ * branch            main       -> FETCH_HEAD
+   37377d4..7ca8fc4  main       -> origin/main
+Updating 37377d4..7ca8fc4
+Fast-forward
+ tips/omer.md | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/omer.md
+```
+
+```
+ls tips
+```
+```
+omer.md
+```
+
+```
+git log --oneline -5
+```
+```
+7ca8fc4 Merge pull request #3 from omerullahansari/add-omer-tip
+37377d4 Part 4: tips fix recorded
+e5b4379 Add DevOps tips from Omer
+2786227 Part 4: fork and pull request answers
+5c3c7f1 Part 5: SSH key setup (localhost)
+```
+
+
+### Explanation (Part 4, Task 3)
+
+I forked my partner's repo, made a branch called add-ammar-tip, and added my own file tips/ammar.md with three DevOps tips. I pushed the branch to my fork and opened a pull request to my partner's original repo. My partner did the same for my repo: he forked it, added tips/omer.md, and opened a pull request to me. I read his change in Files changed, left two comments (one on a single line), approved it, and merged it. Then I ran git pull on my server, and the new tips folder with omer.md showed up in my main branch.
+
+My fork has a different name (omer-devops-assignment-1), because I already had a repo with the same name on my account. After my first push I also made a second commit to replace placeholder text with real tips.
+
+- My pull request to my partner: https://github.com/omerullahansari/devops-assignment-1/pull/2
+- My partner's pull request to me: https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3
 
 ## Part 4, Task 4
 
@@ -884,7 +1077,6 @@ systemctl start runs the service right now, but it does not keep it after a rebo
 ![Part 5 Task 1 - stopped](screenshots/p5t1a.png)
 ![Part 5 Task 1 - enabled and logs](screenshots/p5t1b.png)
 
-
 ## Part 5, Task 2
 
 Setup commands I ran first (they print nothing):
@@ -920,233 +1112,6 @@ Explanation:
 In the first terminal the variable shows staging. In the new terminal it is empty, because export only sets the variable inside the current shell session and its child processes. A new terminal starts a new shell that does not have it. To make a variable permanent I would add the line export APP_ENV=staging to the file ~/.bashrc (or ~/.profile) so it loads in every new shell.
 
 ![Part 5 Task 2](screenshots/p5t2.png)
-
-
-## Part 6, Task 1
-
-```
-cat scripts/sys_report.sh
-```
-```
-#!/bin/bash
-# Prints a short system report
-
-host=$(hostname)
-today=$(date +%F)
-
-echo "Hostname: $host"
-echo "Date: $today"
-echo "Current user: $(whoami)"
-echo "Disk usage of /:"
-df -h /
-```
-
-```
-./scripts/sys_report.sh
-```
-```
-Hostname: ip-172-31-39-242
-Date: 2026-12-06
-Current user: ammar
-Disk usage of /:
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/root       6.7G  3.1G  3.6G  47% /
-```
-
-Explanation:
-The script stores the output of the hostname and date commands in the variables host and today using command substitution $( ). date +%F gives the date as YYYY-MM-DD. Then it prints the hostname, the date, the current user and the disk usage of / with df -h /.
-
-
-## Part 6, Task 2
-
-```
-cat scripts/backup_linux.sh
-```
-```
-#!/bin/bash
-# Makes a backup of ~/assignment/linux
-
-SRC="$HOME/assignment/linux"
-DEST_DIR="$HOME/assignment/backups"
-
-# stop with an error if the source folder is missing
-if [ ! -d "$SRC" ]; then
-    echo "Error: source folder $SRC does not exist" >&2
-    exit 1
-fi
-
-# create the backup folder if it is missing
-mkdir -p "$DEST_DIR"
-
-timestamp=$(date +%Y-%m-%d-%H%M)
-tar -czf "$DEST_DIR/linux-$timestamp.tar.gz" -C "$HOME/assignment" linux
-
-echo "Backup created: $DEST_DIR/linux-$timestamp.tar.gz"
-```
-
-```
-./scripts/backup_linux.sh
-```
-```
-Backup created: /home/ammar/assignment/backups/linux-2026-12-06-1618.tar.gz
-```
-
-```
-mv ~/assignment/linux ~/assignment/linux_old
-```
-```
-```
-
-```
-./scripts/backup_linux.sh; echo "exit code: $?"
-```
-```
-Error: source folder /home/ammar/assignment/linux does not exist
-exit code: 1
-```
-
-```
-mv ~/assignment/linux_old ~/assignment/linux
-```
-```
-```
-
-```
-tar -tzf $(ls -t ~/assignment/backups/*.tar.gz | head -1)
-```
-```
-linux/
-linux/report.txt
-linux/data/
-linux/data/archive/
-linux/data/reports/
-linux/run.sh
-linux/server.log
-```
-
-Explanation:
-The script first checks if the source folder exists with [ ! -d ]. If it does not exist, it prints an error and stops with exit 1. Otherwise it creates the backups folder with mkdir -p, makes a timestamp in the format YYYY-MM-DD-HHMM and uses tar -czf to make a compressed archive. In the second run I renamed the folder, so the script printed the error and echo $? showed 1. tar -tzf lists the files inside the archive without extracting them.
-
-
-## Part 6, Task 3
-
-```
-cat scripts/site_check.sh
-```
-```
-#!/bin/bash
-# Checks if the local web server answers with HTTP 200
-
-code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
-
-if [ "$code" = "200" ]; then
-    echo "OK"
-else
-    echo "FAIL $code"
-    exit 1
-fi
-```
-
-```
-sudo systemctl start apache2
-```
-```
-```
-
-```
-./scripts/site_check.sh; echo "exit code: $?"
-```
-```
-OK
-exit code: 0
-```
-
-```
-sudo systemctl stop apache2
-```
-```
-```
-
-```
-./scripts/site_check.sh; echo "exit code: $?"
-```
-```
-FAIL 000
-exit code: 1
-```
-
-```
-sudo systemctl start apache2
-```
-```
-```
-
-Explanation:
-curl -s hides the progress, -o /dev/null throws away the page, and -w "%{http_code}" prints only the HTTP status code, which is saved in the variable code. If code is 200 the script prints OK. Otherwise it prints FAIL with the code and exits with 1. When Apache was stopped, curl could not connect, so the code was 000 and the script failed with exit code 1.
-
-
-## Part 6, Task 4
-
-```
-crontab -l
-```
-```
-# Edit this file to introduce tasks to be run by cron.
-# 
-# Each task to run has to be defined through a single line
-# indicating with different fields when the task will be run
-# and what command to run for the task
-# 
-# To define the time you can provide concrete values for
-# minute (m), hour (h), day of month (dom), month (mon),
-# and day of week (dow) or use '*' in these fields (for 'any').
-# 
-# Notice that tasks will be started based on the cron's system
-# daemon's notion of time and timezones.
-# 
-# Output of the crontab jobs (including errors) is sent through
-# email to the user the crontab file belongs to (unless redirected).
-# 
-# For example, you can run a backup of all your user accounts
-# at 5 a.m every week with:
-# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
-# 
-# For more information see the manual pages of crontab(5) and cron(8)
-# 
-# m h  dom mon dow   command
-*/2 * * * * /home/ammar/devops-assignment-1/scripts/site_check.sh >> /home/ammar/assignment/cron.log 2>&1
-
-```
-
-```
-tail ~/assignment/cron.log
-```
-```
-OK
-OK
-OK
-OK
-OK
-OK
-OK
-OK
-OK
-OK
-```
-
-Explanation:
-The cron line has five time fields: minute, hour, day of month, month and day of week. */2 in the minute field means every 2 minutes. I used absolute paths because cron does not run in my home folder. >> appends the output to cron.log and 2>&1 sends the errors to the same file.
-
-Crontab time fields (not installed):
-(a) Every day at 14:30:
-```
-30 14 * * *
-```
-(b) Every Monday to Friday at 06:00:
-```
-0 6 * * 1-5
-```
-
 
 ## Part 5, Task 3
 
@@ -1254,198 +1219,224 @@ The private key (id_p5) must stay private. The public key (id_p5.pub) is safe to
 
 ![Part 5 Task 3](screenshots/p5t3.png)
 
-## Part 4, Task 3
+## Part 6, Task 1
 
 ```
-git clone git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git partner-fork
+cat scripts/sys_report.sh
 ```
 ```
-Cloning into 'partner-fork'...
-```
+#!/bin/bash
+# Prints a short system report
 
-```
-git remote -v
-```
-```
-origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (fetch)
-origin	git@github.com:SyedAmmarJafri/omer-devops-assignment-1.git (push)
-```
+host=$(hostname)
+today=$(date +%F)
 
-```
-git switch -c add-ammar-tip
-```
-```
-Switched to a new branch 'add-ammar-tip'
+echo "Hostname: $host"
+echo "Date: $today"
+echo "Current user: $(whoami)"
+echo "Disk usage of /:"
+df -h /
 ```
 
 ```
-mkdir tips
+./scripts/sys_report.sh
 ```
 ```
-mkdir: tips: File exists
+Hostname: ip-172-31-39-242
+Date: 2026-12-06
+Current user: ammar
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  3.1G  3.6G  47% /
+```
+
+Explanation:
+The script stores the output of the hostname and date commands in the variables host and today using command substitution $( ). date +%F gives the date as YYYY-MM-DD. Then it prints the hostname, the date, the current user and the disk usage of / with df -h /.
+
+## Part 6, Task 2
+
+```
+cat scripts/backup_linux.sh
+```
+```
+#!/bin/bash
+# Makes a backup of ~/assignment/linux
+
+SRC="$HOME/assignment/linux"
+DEST_DIR="$HOME/assignment/backups"
+
+# stop with an error if the source folder is missing
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+# create the backup folder if it is missing
+mkdir -p "$DEST_DIR"
+
+timestamp=$(date +%Y-%m-%d-%H%M)
+tar -czf "$DEST_DIR/linux-$timestamp.tar.gz" -C "$HOME/assignment" linux
+
+echo "Backup created: $DEST_DIR/linux-$timestamp.tar.gz"
 ```
 
 ```
-printf "...\n...\n...\n" > tips/ammar.md
+./scripts/backup_linux.sh
 ```
 ```
-```
-
-```
-cat tips/ammar.md
-```
-```
-...
-...
-...
+Backup created: /home/ammar/assignment/backups/linux-2026-12-06-1618.tar.gz
 ```
 
 ```
-git add tips
-```
-```
-```
-
-```
-git commit -m "Add DevOps tips from Ammar"
-```
-```
-[add-ammar-tip 866f495] Add DevOps tips from Ammar
- 1 file changed, 3 insertions(+)
- create mode 100644 tips/ammar.md
-```
-
-```
-git push -u origin add-ammar-tip
-```
-```
-remote: 
-remote: Create a pull request for 'add-ammar-tip' on GitHub by visiting:        
-remote:      https://github.com/SyedAmmarJafri/omer-devops-assignment-1/pull/new/add-ammar-tip        
-remote: 
-To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
- * [new branch]      add-ammar-tip -> add-ammar-tip
-branch 'add-ammar-tip' set up to track 'origin/add-ammar-tip'.
-```
-
-```
-git status --short
+mv ~/assignment/linux ~/assignment/linux_old
 ```
 ```
 ```
 
 ```
-printf "TIP 1\nTIP 2\nTIP 3\n" > tips/ammar.md
+./scripts/backup_linux.sh; echo "exit code: $?"
+```
+```
+Error: source folder /home/ammar/assignment/linux does not exist
+exit code: 1
+```
+
+```
+mv ~/assignment/linux_old ~/assignment/linux
 ```
 ```
 ```
 
 ```
-cat tips/ammar.md
+tar -tzf $(ls -t ~/assignment/backups/*.tar.gz | head -1)
 ```
 ```
-TIP 1
-TIP 2
-TIP 3
+linux/
+linux/report.txt
+linux/data/
+linux/data/archive/
+linux/data/reports/
+linux/run.sh
+linux/server.log
+```
+
+Explanation:
+The script first checks if the source folder exists with [ ! -d ]. If it does not exist, it prints an error and stops with exit 1. Otherwise it creates the backups folder with mkdir -p, makes a timestamp in the format YYYY-MM-DD-HHMM and uses tar -czf to make a compressed archive. In the second run I renamed the folder, so the script printed the error and echo $? showed 1. tar -tzf lists the files inside the archive without extracting them.
+
+## Part 6, Task 3
+
+```
+cat scripts/site_check.sh
+```
+```
+#!/bin/bash
+# Checks if the local web server answers with HTTP 200
+
+code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$code" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $code"
+    exit 1
+fi
 ```
 
 ```
-git add tips/ammar.md
-```
-```
-```
-
-```
-git commit -m "Replace placeholder text with real DevOps tips"
-```
-```
-[add-ammar-tip 62cad93] Replace placeholder text with real DevOps tips
- 1 file changed, 3 insertions(+), 3 deletions(-)
-```
-
-```
-git push
-```
-```
-To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
-   866f495..62cad93  add-ammar-tip -> add-ammar-tip
-```
-
-```
-printf "Commit small and often with clear messages, so any problem is easy to find and undo.\nAutomate repeated work with scripts and cron, so it runs the same way every time.\nNever commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.\n" > tips/ammar.md
-```
-```
-```
-
-```
-cat tips/ammar.md
-```
-```
-Commit small and often with clear messages, so any problem is easy to find and undo.
-Automate repeated work with scripts and cron, so it runs the same way every time.
-Never commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.
-```
-
-```
-git add tips/ammar.md
+sudo systemctl start apache2
 ```
 ```
 ```
 
 ```
-git commit -m "Replace placeholder text with real DevOps tips"
+./scripts/site_check.sh; echo "exit code: $?"
 ```
 ```
-[add-ammar-tip d32760f] Replace placeholder text with real DevOps tips
- 1 file changed, 3 insertions(+), 3 deletions(-)
-```
-
-```
-git push
-```
-```
-To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
-   62cad93..d32760f  add-ammar-tip -> add-ammar-tip
+OK
+exit code: 0
 ```
 
 ```
-git pull origin main
+sudo systemctl stop apache2
 ```
 ```
-From github.com:SyedAmmarJafri/devops-assignment-1
- * branch            main       -> FETCH_HEAD
-   37377d4..7ca8fc4  main       -> origin/main
-Updating 37377d4..7ca8fc4
-Fast-forward
- tips/omer.md | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 tips/omer.md
 ```
 
 ```
-ls tips
+./scripts/site_check.sh; echo "exit code: $?"
 ```
 ```
-omer.md
+FAIL 000
+exit code: 1
+```
+
+```
+sudo systemctl start apache2
+```
+```
+```
+
+Explanation:
+curl -s hides the progress, -o /dev/null throws away the page, and -w "%{http_code}" prints only the HTTP status code, which is saved in the variable code. If code is 200 the script prints OK. Otherwise it prints FAIL with the code and exits with 1. When Apache was stopped, curl could not connect, so the code was 000 and the script failed with exit code 1.
+
+## Part 6, Task 4
+
+```
+crontab -l
+```
+```
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+*/2 * * * * /home/ammar/devops-assignment-1/scripts/site_check.sh >> /home/ammar/assignment/cron.log 2>&1
+
 ```
 
 ```
-git log --oneline -5
+tail ~/assignment/cron.log
 ```
 ```
-7ca8fc4 Merge pull request #3 from omerullahansari/add-omer-tip
-37377d4 Part 4: tips fix recorded
-e5b4379 Add DevOps tips from Omer
-2786227 Part 4: fork and pull request answers
-5c3c7f1 Part 5: SSH key setup (localhost)
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
 ```
 
+Explanation:
+The cron line has five time fields: minute, hour, day of month, month and day of week. */2 in the minute field means every 2 minutes. I used absolute paths because cron does not run in my home folder. >> appends the output to cron.log and 2>&1 sends the errors to the same file.
 
-### Explanation (Part 4, Task 3)
-
-I forked my partner's repo, made a branch called add-ammar-tip, and added my own file tips/ammar.md with three DevOps tips. I pushed the branch to my fork and opened a pull request to my partner's original repo. My partner did the same for my repo: he forked it, added tips/omer.md, and opened a pull request to me. I read his change in Files changed, left two comments (one on a single line), approved it, and merged it. Then I ran git pull on my server, and the new tips folder with omer.md showed up in my main branch.
-
-My fork has a different name (omer-devops-assignment-1), because I already had a repo with the same name on my account. After my first push I also made a second commit to replace placeholder text with real tips.
-
-- My pull request to my partner: https://github.com/omerullahansari/devops-assignment-1/pull/2
-- My partner's pull request to me: https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3
+Crontab time fields (not installed):
+(a) Every day at 14:30:
+```
+30 14 * * *
+```
+(b) Every Monday to Friday at 06:00:
+```
+0 6 * * 1-5
+```
