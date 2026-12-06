@@ -348,3 +348,32 @@ git commit -m "Part 3: update README"
 
 Area: the change is saved in the repository (the local commit history).
 
+
+## Part 3, Task 4
+
+```
+git remote -v
+```
+```
+origin	git@github.com:SyedAmmarJafri/devops-assignment-1.git (fetch)
+origin	git@github.com:SyedAmmarJafri/devops-assignment-1.git (push)
+```
+
+```
+git log --oneline
+```
+```
+4cf4fae Part 3: staging area answers
+d7c7f69 Part 3: update README
+f8831c3 Part 2: Linux command line answers
+c92bbf8 Part 1: DevOps concepts answers
+cb2481a Part 3: tidy Task 2 answer
+be9ca09 Part 3: initial commit with README, answers and .gitignore
+64ef274 Part 3: initial commit with README, answers and .gitignore
+```
+
+Explanation:
+I created an empty public repository on GitHub, added it as origin using the SSH URL, and pushed main with git push -u origin main. git remote -v shows the SSH URL for fetch and push, and git log --oneline shows my commits so far.
+
+GitHub repository link: https://github.com/SyedAmmarJafri/devops-assignment-1
+
