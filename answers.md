@@ -1408,3 +1408,44 @@ To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
    62cad93..d32760f  add-ammar-tip -> add-ammar-tip
 ```
 
+```
+git pull origin main
+```
+```
+From github.com:SyedAmmarJafri/devops-assignment-1
+ * branch            main       -> FETCH_HEAD
+   37377d4..7ca8fc4  main       -> origin/main
+Updating 37377d4..7ca8fc4
+Fast-forward
+ tips/omer.md | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/omer.md
+```
+
+```
+ls tips
+```
+```
+omer.md
+```
+
+```
+git log --oneline -5
+```
+```
+7ca8fc4 Merge pull request #3 from omerullahansari/add-omer-tip
+37377d4 Part 4: tips fix recorded
+e5b4379 Add DevOps tips from Omer
+2786227 Part 4: fork and pull request answers
+5c3c7f1 Part 5: SSH key setup (localhost)
+```
+
+
+### Explanation (Part 4, Task 3)
+
+I forked my partner's repo, made a branch called add-ammar-tip, and added my own file tips/ammar.md with three DevOps tips. I pushed the branch to my fork and opened a pull request to my partner's original repo. My partner did the same for my repo: he forked it, added tips/omer.md, and opened a pull request to me. I read his change in Files changed, left two comments (one on a single line), approved it, and merged it. Then I ran git pull on my server, and the new tips folder with omer.md showed up in my main branch.
+
+My fork has a different name (omer-devops-assignment-1), because I already had a repo with the same name on my account. After my first push I also made a second commit to replace placeholder text with real tips.
+
+- My pull request to my partner: https://github.com/omerullahansari/devops-assignment-1/pull/2
+- My partner's pull request to me: https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3
