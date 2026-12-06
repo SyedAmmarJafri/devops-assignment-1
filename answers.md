@@ -1328,3 +1328,83 @@ To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
 branch 'add-ammar-tip' set up to track 'origin/add-ammar-tip'.
 ```
 
+```
+git status --short
+```
+```
+```
+
+```
+printf "TIP 1\nTIP 2\nTIP 3\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+TIP 1
+TIP 2
+TIP 3
+```
+
+```
+git add tips/ammar.md
+```
+```
+```
+
+```
+git commit -m "Replace placeholder text with real DevOps tips"
+```
+```
+[add-ammar-tip 62cad93] Replace placeholder text with real DevOps tips
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+```
+git push
+```
+```
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+   866f495..62cad93  add-ammar-tip -> add-ammar-tip
+```
+
+```
+printf "Commit small and often with clear messages, so any problem is easy to find and undo.\nAutomate repeated work with scripts and cron, so it runs the same way every time.\nNever commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.\n" > tips/ammar.md
+```
+```
+```
+
+```
+cat tips/ammar.md
+```
+```
+Commit small and often with clear messages, so any problem is easy to find and undo.
+Automate repeated work with scripts and cron, so it runs the same way every time.
+Never commit secrets like passwords or keys, keep them in a .env file and add it to .gitignore.
+```
+
+```
+git add tips/ammar.md
+```
+```
+```
+
+```
+git commit -m "Replace placeholder text with real DevOps tips"
+```
+```
+[add-ammar-tip d32760f] Replace placeholder text with real DevOps tips
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+```
+git push
+```
+```
+To github.com:SyedAmmarJafri/omer-devops-assignment-1.git
+   62cad93..d32760f  add-ammar-tip -> add-ammar-tip
+```
+
